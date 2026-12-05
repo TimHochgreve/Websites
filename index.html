@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Websites — Tim Hochgreve</title>
+  <meta name="description" content="Small tools, downloads and papers by Tim Hochgreve.">
+  <meta name="author" content="Tim Hochgreve">
+  <link rel="canonical" href="https://timhochgreve.com/websites/">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/index/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/index/assets/css/profile.css">
+</head>
+<!-- Übersicht für alle, die die Adresse auf /websites/ kürzen.
+     Die Einträge kommen aus /index/assets/js/pages-public.js bzw. pages-friends.js
+     (alles, dessen URL mit /websites/ beginnt) - hier nichts doppelt pflegen. -->
+<body data-only="/websites/">
+
+<div class="page">
+  <header class="card head-sub deal" style="--i:0;--t:0">
+    <div class="topbar">
+      <a class="brand" href="/"><img src="/index/favicon.svg" alt="" width="22" height="22">Tim Hochgreve</a>
+      <nav><a href="/">Profile</a><a href="/index/cv.html">CV</a><a href="/index/pages.html">All pages</a></nav>
+    </div>
+    <h1>Websites</h1>
+    <p class="lead">Small tools, downloads and papers. The games and bigger projects are listed under <a href="/index/pages.html">All pages</a>.</p>
+    <input class="search" id="search" type="search" placeholder="Search…" aria-label="Search" autocomplete="off">
+  </header>
+
+  <div class="stack" id="directory" style="margin-top:var(--gap)"></div>
+  <section class="card" id="no-results" hidden><p class="empty">Nothing found.</p></section>
+
+  <section class="card friends deal" id="friends" style="margin-top:var(--gap)">
+    <h2>More</h2>
+    <form id="unlock" autocomplete="off">
+      <input id="friends-pw" type="password" placeholder="Password" aria-label="Password" required>
+      <button class="btn primary" type="submit">Unlock</button>
+      <p class="msg" id="unlock-msg" aria-live="polite"></p>
+    </form>
+    <div id="friends-list" hidden></div>
+  </section>
+
+  <footer class="footer">
+    <span>&copy; 2026 Tim Hochgreve</span>
+    <nav><a href="/index/pages.html">All pages</a><a href="/index/impressum.html">Impressum</a><a href="/index/datenschutzerklaerung.html">Datenschutzerklärung</a></nav>
+  </footer>
+</div>
+
+<script src="/index/assets/js/pages-public.js"></script>
+<script src="/index/assets/js/pages-list.js"></script>
+</body>
+</html>

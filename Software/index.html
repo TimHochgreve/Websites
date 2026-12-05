@@ -72,8 +72,7 @@
     </div>
 
     <section class="card friends" id="friends" style="margin-top:var(--gap)" hidden>
-        <h2>F&uuml;r Freunde</h2>
-        <p class="about">Ein paar Programme sind nur f&uuml;r Freunde gedacht.</p>
+        <h2>Mehr</h2>
         <form id="unlock" autocomplete="off">
             <input id="friends-pw" type="password" placeholder="Passwort" aria-label="Passwort" required>
             <button class="btn primary" type="submit">Freischalten</button>
@@ -331,9 +330,9 @@ function karte(p, i) {
 }
 
 // Freunde-Bereich: leichtes Passwort, nur damit nicht jeder die Programme sieht.
-// Gespeichert wird der SHA-256 von "timseinesoftware" - dieselbe Freischaltung
+// Gespeichert wird der SHA-256 des Passworts ("th") - dieselbe Freischaltung
 // wie auf timhochgreve.com/index/pages.html (gleicher Schluessel im localStorage).
-const FRIENDS_HASH = "d7df3931d37fe130a4477ba6d0a3de8e0a73a2c8cede21615ed76ab1defcb2a3";
+const FRIENDS_HASH = "6bde0b830d8bd56dea61c5c1cb648c7ffca6ffce2923ad1db9f29079cac947e0";
 const STORE_KEY = "th-friends";
 let freundeOffen = false;
 
