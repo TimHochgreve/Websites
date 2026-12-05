@@ -11,3 +11,6 @@ Software/files/files.json
 # Daten des Immo-Scrapers (Datenbank/CSV) gehoeren nicht ins Repo
 ImmoWebScraper/data/
 ImmoWebScraper/.venv/
+
+# Urheberrechtlich geschuetzt: liegt nur auf dem Server (fuer Freunde, mit Passwort), nie ins Repo
+DSA/
