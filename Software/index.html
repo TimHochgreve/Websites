@@ -79,7 +79,6 @@
             <p class="msg" id="unlock-msg" aria-live="polite"></p>
         </form>
         <div id="friends-list" hidden></div>
-        <button class="btn" id="relock" type="button" style="margin-top:14px" hidden>Wieder sperren</button>
     </section>
 
     <section class="card hinweise" style="margin-top:var(--gap)">
@@ -420,11 +419,9 @@ function render(programme, filter) {
     const suche = document.getElementById("q");
     const form = document.getElementById("unlock");
     const msg = document.getElementById("unlock-msg");
-    const relock = document.getElementById("relock");
     function oeffnen() {
         freundeOffen = true;
         form.hidden = true;
-        relock.hidden = false;
         document.getElementById("friends-list").hidden = false;
         render(programme, suche.value);
     }
@@ -444,10 +441,6 @@ function render(programme, filter) {
         } catch (e) {
             msg.textContent = "Dein Browser kann das Passwort hier nicht pruefen (braucht https).";
         }
-    });
-    relock.addEventListener("click", () => {
-        try { localStorage.removeItem(STORE_KEY); } catch (e) { /* egal */ }
-        location.reload();
     });
 })();
 </script>
