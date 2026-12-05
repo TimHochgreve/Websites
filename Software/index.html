@@ -4,481 +4,105 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Software &ndash; Tim Hochgreve</title>
-<meta name="description" content="Kleine Programme und Tools von Tim Hochgreve zum kostenlosen Download, mit allen frueheren Versionen.">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta name="description" content="Kleine Programme und Tools von Tim Hochgreve zum kostenlosen Download, mit allen fr&uuml;heren Versionen.">
+<link rel="canonical" href="https://timhochgreve.com/websites/Software/">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/index/favicon.svg" type="image/svg+xml">
+<!-- Stil und Schriften kommen von der Profilseite (gleicher Server, kein Google Fonts) -->
+<link rel="stylesheet" href="/index/assets/css/profile.css">
 <style>
-    :root {
-      /* Softer, friendly colors - wie auf tkroeger.com */
-      --bg-a: #e5fee0;
-      --bg-b: #e0f7fa;
-      --card-bg: #f9fafb;
-      --accent: #2563eb;
-      --accent-dark: #1d4ed8;
-      --accent-soft: rgba(37, 99, 235, 0.12);
-      --text: #0f172a;
-      --muted: #6b7280;
-      --faint: #9ca3af;
-      --border: #d1d5db;
-      --chip-bg: #e5e7eb;
-      --section-bg: #eef2ff;
-      --ok: #16a34a;
-      --radius-lg: 18px;
-      --radius-md: 10px;
-      --radius-sm: 7px;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-      background: linear-gradient(135deg, var(--bg-a), var(--bg-b));
-      color: var(--text);
-      min-height: 100vh;
-      padding: 24px 12px;
-      display: flex;
-      justify-content: center;
-      align-items: flex-start;
-    }
-
-    .page {
-      width: 100%;
-      max-width: 960px;
-      background: var(--card-bg);
-      border-radius: var(--radius-lg);
-      border: 1px solid var(--border);
-      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.16);
-      padding: 24px 22px;
-    }
-
-    @media (min-width: 768px) {
-      .page { padding: 32px 30px; }
-    }
-
-    /* ---------- Kopf ---------- */
-    .header {
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 20px;
-      margin-bottom: 24px;
-    }
-
-    .eyebrow {
-      font-size: 12px;
-      text-transform: uppercase;
-      letter-spacing: 0.15em;
-      color: var(--muted);
-      margin-bottom: 6px;
-    }
-
-    h1 {
-      font-size: clamp(24px, 3vw, 30px);
-      font-weight: 700;
-      letter-spacing: 0.02em;
-    }
-
-    .tagline {
-      margin-top: 10px;
-      font-size: 14px;
-      color: var(--muted);
-      line-height: 1.6;
-      max-width: 620px;
-    }
-
-    .btn-row {
-      margin-top: 14px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .btn {
-      font-size: 13px;
-      padding: 7px 14px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: #ffffff;
-      color: var(--text);
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      cursor: pointer;
-      transition: background .2s ease, transform .15s ease,
-                  box-shadow .2s ease, border-color .2s ease, color .2s ease;
-    }
-
-    .btn:hover {
-      background: #eef2ff;
-      border-color: #c4c9d4;
-      transform: translateY(-1px);
-      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.18);
-    }
-
-    .btn svg { width: 14px; height: 14px; fill: currentColor; }
-
-    /* ---------- Suche ---------- */
-    .toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      align-items: center;
-      margin-bottom: 16px;
-    }
-
-    .search {
-      flex: 1 1 240px;
-      position: relative;
-    }
-
-    .search input {
-      width: 100%;
-      font: inherit;
-      font-size: 14px;
-      color: var(--text);
-      padding: 10px 14px 10px 38px;
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      outline: none;
-      transition: border-color .15s, box-shadow .15s;
-    }
-
-    .search input:focus {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px var(--accent-soft);
-    }
-
-    .search svg {
-      position: absolute;
-      left: 14px;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 15px;
-      height: 15px;
-      fill: var(--muted);
-      pointer-events: none;
-    }
-
-    .stats {
-      font-size: 13px;
-      color: var(--muted);
-      white-space: nowrap;
-    }
-
-    /* ---------- Programmkarten ---------- */
-    .list { display: grid; gap: 14px; }
-
-    .card {
-      border-radius: var(--radius-md);
-      border: 1px solid var(--border);
-      background: var(--section-bg);
-      overflow: hidden;
-      transition: border-color .2s ease, box-shadow .2s ease;
-    }
-
-    .card:hover {
-      border-color: var(--accent);
-      box-shadow: 0 10px 22px rgba(37, 99, 235, 0.14);
-    }
-
-    .card-main {
-      display: flex;
-      align-items: flex-start;
-      gap: 14px;
-      padding: 14px 16px;
-    }
-
-    .badge {
-      flex: 0 0 auto;
-      width: 46px;
-      height: 46px;
-      border-radius: 12px;
-      display: grid;
-      place-items: center;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: .05em;
-      color: #ffffff;
-      background: #64748b;
-    }
-
-    .meta { flex: 1 1 auto; min-width: 0; }
-
-    .name-row {
-      display: flex;
-      align-items: baseline;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .name {
-      font-size: 16px;
-      font-weight: 600;
-      word-break: break-word;
-    }
-
-    .chip {
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: .03em;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      color: var(--accent-dark);
-      white-space: nowrap;
-    }
-
-    .chip.neu { background: rgba(22, 163, 74, .14); color: var(--ok); }
-
-    .desc {
-      margin-top: 5px;
-      font-size: 13px;
-      color: var(--muted);
-      line-height: 1.55;
-    }
-
-    .facts {
-      margin-top: 7px;
-      font-size: 12px;
-      color: var(--muted);
-      display: flex;
-      flex-wrap: wrap;
-      gap: 4px 12px;
-    }
-
-    .facts b { color: var(--text); font-weight: 600; }
-
-    .dl {
-      flex: 0 0 auto;
-      font-size: 13px;
-      padding: 9px 16px;
-      border-radius: 999px;
-      border: 1px solid var(--accent);
-      background: var(--accent);
-      color: #ffffff;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      white-space: nowrap;
-      transition: background .2s ease, box-shadow .2s ease, transform .15s ease;
-    }
-
-    .dl:hover {
-      background: var(--accent-dark);
-      border-color: var(--accent-dark);
-      transform: translateY(-1px);
-      box-shadow: 0 10px 22px rgba(37, 99, 235, 0.35);
-    }
-
-    .dl svg { width: 14px; height: 14px; fill: currentColor; }
-
-    /* ---------- Versionsverlauf ---------- */
-    details.versions {
-      border-top: 1px dashed var(--border);
-      background: rgba(255, 255, 255, .55);
-    }
-
-    details.versions > summary {
-      list-style: none;
-      cursor: pointer;
-      padding: 9px 16px;
-      font-size: 12.5px;
-      color: var(--muted);
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      user-select: none;
-    }
-
-    details.versions > summary::-webkit-details-marker { display: none; }
-
-    details.versions > summary:hover { color: var(--accent); }
-
-    summary .pfeil {
-      width: 12px; height: 12px;
-      fill: currentColor;
-      transition: transform .18s ease;
-    }
-
-    details[open] summary .pfeil { transform: rotate(90deg); }
-
-    .vtable {
-      padding: 0 16px 12px;
-      display: grid;
-      gap: 2px;
-    }
-
-    .vrow {
-      display: flex;
-      align-items: baseline;
-      flex-wrap: wrap;
-      gap: 4px 10px;
-      padding: 8px 10px;
-      border-radius: var(--radius-sm);
-      font-size: 12.5px;
-      color: var(--muted);
-      text-decoration: none;
-      transition: background .15s ease;
-    }
-
-    .vrow:hover { background: #ffffff; }
-
-    .vrow .vnum {
-      font-weight: 600;
-      color: var(--text);
-      min-width: 58px;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .vrow .vzahl { font-variant-numeric: tabular-nums; }
-
-    .vrow .vhol {
-      margin-left: auto;
-      color: var(--accent);
-      font-weight: 500;
-      white-space: nowrap;
-    }
-
-    .vrow .vchanges {
-      flex: 1 1 100%;
-      color: var(--faint);
-      line-height: 1.5;
-      padding-top: 2px;
-    }
-
-    .vrow.aktuell .vnum { color: var(--accent-dark); }
-
-    /* ---------- Hinweise ---------- */
-    .note {
-      padding: 26px 18px;
-      text-align: center;
-      font-size: 14px;
-      color: var(--muted);
-      line-height: 1.6;
-      background: var(--section-bg);
-      border: 1px dashed var(--border);
-      border-radius: var(--radius-md);
-    }
-
-    .hint {
-      margin-top: 18px;
-      padding: 12px 14px;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--border);
-      background: #ffffff;
-      font-size: 13px;
-      color: var(--muted);
-      line-height: 1.6;
-    }
-
-    .hint strong { color: var(--text); font-weight: 600; }
-
-    code {
-      background: var(--chip-bg);
-      padding: 1px 6px;
-      border-radius: 5px;
-      font-size: 12.5px;
-      color: var(--text);
-    }
-
-    /* ---------- Fuss ---------- */
-    .footer-note {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 10px;
-      margin-top: 20px;
-      padding-top: 12px;
-      border-top: 1px solid var(--border);
-      font-size: 11px;
-      color: var(--muted);
-    }
-
-    .footer-note a {
-      color: var(--muted);
-      text-decoration: none;
-      border-bottom: 1px dotted transparent;
-    }
-
-    .footer-note a:hover {
-      color: var(--accent);
-      border-bottom-color: var(--accent-soft);
-    }
-
-    .footer-links { display: flex; flex-wrap: wrap; gap: 14px; }
-
-    @media (max-width: 560px) {
-      .card-main { flex-wrap: wrap; }
-      .dl { width: 100%; justify-content: center; }
-      .vrow .vhol { margin-left: 0; }
+    .stats{font-size:13px;color:var(--muted);margin-top:10px}
+    .prog .card-main{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:start}
+    .prog .badge{width:46px;height:46px;border-radius:6px;color:#fff;font-size:12px;font-weight:700;letter-spacing:.04em;display:grid;place-items:center}
+    .prog .name-row{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+    .prog .name{font-family:"Fraunces",Georgia,serif;font-size:19px;font-weight:560}
+    .prog .chip.neu{font-size:11.5px;padding:1px 8px}
+    .prog .desc{color:var(--text);font-size:14px;margin-top:4px}
+    .prog .facts{display:flex;flex-wrap:wrap;gap:2px 14px;font-size:13px;color:var(--muted);margin-top:6px}
+    .prog .facts b{color:var(--ink);font-weight:600}
+    .prog .dl{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+    .prog .dl svg{width:16px;height:16px;fill:currentColor}
+    .versions{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
+    .versions summary{cursor:pointer;font-size:13.5px;color:var(--accent);display:inline-flex;align-items:center;gap:6px;list-style:none}
+    .versions summary::-webkit-details-marker{display:none}
+    .versions .pfeil{width:12px;height:12px;fill:currentColor;transition:transform .2s}
+    .versions[open] .pfeil{transform:rotate(90deg)}
+    .vtable{margin-top:8px}
+    .vrow{display:grid;grid-template-columns:70px minmax(0,1fr) auto;gap:2px 14px;padding:8px 6px;border-top:1px solid var(--line);color:var(--ink);font-size:13.5px}
+    .vrow:first-child{border-top:0}
+    .vrow:hover{text-decoration:none;background:var(--soft)}
+    .vnum{font-weight:600;font-variant-numeric:tabular-nums}
+    .vzahl{color:var(--muted)}
+    .vhol{color:var(--accent)}
+    .vchanges{grid-column:2/-1;color:var(--text);font-size:13px}
+    .vrow.aktuell .vnum::after{content:" (neu)";font-weight:400;color:var(--muted)}
+    .hinweise p{color:var(--text);font-size:14px}
+    .hinweise p+p{margin-top:10px}
+    .leer{color:var(--muted);font-size:14px}
+    #friends-list{display:grid;gap:var(--gap);margin-top:14px}
+    #friends-list .prog{background:var(--page)}
+    @media(max-width:640px){
+        .prog .card-main{grid-template-columns:auto minmax(0,1fr)}
+        .prog .dl{grid-column:1/-1;justify-self:start}
+        .vrow{grid-template-columns:60px minmax(0,1fr)}
+        .vhol{display:none}
     }
 </style>
 </head>
 <body>
+
 <div class="page">
-
-    <div class="header">
-        <div class="eyebrow">Downloads</div>
-        <h1>Software von Tim Hochgreve</h1>
-        <p class="tagline">
-            Hier sammle ich kleine Programme und Tools, die im Laufe meiner Projekte entstanden sind &ndash;
-            frei zum Herunterladen und Ausprobieren. Der gro&szlig;e Knopf l&auml;dt immer die neueste Fassung;
-            darunter stehen alle fr&uuml;heren, falls einmal etwas nicht l&auml;uft.
+    <header class="card head-sub deal" style="--i:0;--t:0">
+        <div class="topbar">
+            <a class="brand" href="/"><img src="/index/favicon.svg" alt="" width="22" height="22">Tim Hochgreve</a>
+            <nav lang="en"><a href="/">Profile</a><a href="/index/cv.html">CV</a><a href="/index/pages.html">All pages</a></nav>
+        </div>
+        <h1>Software</h1>
+        <p class="lead">
+            Kleine Programme und Tools, die im Laufe meiner Projekte entstanden sind &ndash; frei zum Herunterladen
+            und Ausprobieren. Der Knopf l&auml;dt immer die neueste Fassung; darunter stehen alle fr&uuml;heren,
+            falls einmal etwas nicht l&auml;uft.
         </p>
-        <div class="btn-row">
-            <a class="btn" href="https://tkroeger.com/index/">
-                <svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
-                Zur&uuml;ck zum Profil
-            </a>
-            <a class="btn" href="https://github.com/timkroeger13" target="_blank" rel="noopener">
-                <svg viewBox="0 0 24 24"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.38 7.86 10.9.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.54-3.88-1.54-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.84 1.18 3.1 0 4.43-2.69 5.4-5.25 5.69.41.36.78 1.06.78 2.15v3.19c0 .31.2.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5z"/></svg>
-                GitHub
-            </a>
-            <a class="btn" href="mailto:t.kroeger13@googlemail.com">
-                <svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
-                Kontakt
-            </a>
-        </div>
-    </div>
-
-    <div class="toolbar">
-        <label class="search">
-            <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
-            <input id="q" type="search" placeholder="Programm suchen &hellip;" autocomplete="off">
-        </label>
+        <input class="search" id="q" type="search" placeholder="Programm suchen &hellip;" aria-label="Programm suchen" autocomplete="off">
         <div class="stats" id="stats"></div>
+    </header>
+
+    <div class="stack" id="list" style="margin-top:var(--gap)">
+        <section class="card"><p class="leer">Downloads werden geladen &hellip;</p></section>
     </div>
 
-    <div class="list" id="list">
-        <div class="note">Downloads werden geladen &hellip;</div>
-    </div>
+    <section class="card friends" id="friends" style="margin-top:var(--gap)" hidden>
+        <h2>F&uuml;r Freunde</h2>
+        <p class="about">Ein paar Programme sind nur f&uuml;r Freunde gedacht.</p>
+        <form id="unlock" autocomplete="off">
+            <input id="friends-pw" type="password" placeholder="Passwort" aria-label="Passwort" required>
+            <button class="btn primary" type="submit">Freischalten</button>
+            <p class="msg" id="unlock-msg" aria-live="polite"></p>
+        </form>
+        <div id="friends-list" hidden></div>
+        <button class="btn" id="relock" type="button" style="margin-top:14px" hidden>Wieder sperren</button>
+    </section>
 
-    <div class="hint">
-        <strong>Kleiner Hinweis zu Windows:</strong> Bei heruntergeladenen Programmen meldet sich manchmal
-        der SmartScreen-Filter, weil die Dateien keine gekaufte Signatur haben.
-        &Uuml;ber <em>Weitere Informationen &rarr; Trotzdem ausf&uuml;hren</em> l&auml;sst sich das Programm normal starten.
-    </div>
+    <section class="card hinweise" style="margin-top:var(--gap)">
+        <h2>Hinweise</h2>
+        <p><strong>Windows:</strong> Bei heruntergeladenen Programmen meldet sich manchmal der SmartScreen-Filter,
+        weil die Dateien keine gekaufte Signatur haben. &Uuml;ber <em>Weitere Informationen &rarr; Trotzdem ausf&uuml;hren</em>
+        l&auml;sst sich das Programm normal starten.</p>
+        <p><strong>Android:</strong> APK-Dateien direkt auf dem Handy herunterladen und antippen. Beim ersten Mal fragt
+        Android, ob der Browser Apps installieren darf &ndash; <em>Zulassen</em> w&auml;hlen, zur&uuml;ck und
+        <em>Installieren</em>. Updates genauso: neue Version installieren, die Daten bleiben erhalten.</p>
+    </section>
 
-    <div class="hint">
-        <strong>Kleiner Hinweis zu Android:</strong> APK-Dateien direkt auf dem Handy herunterladen und antippen.
-        Beim ersten Mal fragt Android, ob der Browser Apps installieren darf &ndash; <em>Zulassen</em> w&auml;hlen,
-        zur&uuml;ck und <em>Installieren</em>. Updates genauso: neue Version installieren, die Daten bleiben erhalten.
-    </div>
-
-    <div class="footer-note">
-        <div>&copy; <span id="year"></span> Tim Hochgreve</div>
-        <div class="footer-links">
-            <a href="https://tkroeger.com/index/">Profil</a>
-            <a href="https://tkroeger.com/index/impressum.html">Impressum</a>
-            <a href="https://tkroeger.com/index/datenschutzerklaerung.html">Datenschutzerkl&auml;rung</a>
-            <a href="https://github.com/timkroeger13" target="_blank" rel="noopener">GitHub</a>
-        </div>
-    </div>
-
+    <footer class="footer">
+        <span>&copy; 2026 Tim Hochgreve</span>
+        <nav>
+            <a href="/">Profil</a>
+            <a href="mailto:mail@timhochgreve.com">Kontakt</a>
+            <a href="https://github.com/TimKroeger13" target="_blank" rel="noopener">GitHub</a>
+            <a href="/index/impressum.html">Impressum</a>
+            <a href="/index/datenschutzerklaerung.html">Datenschutzerkl&auml;rung</a>
+        </nav>
+    </footer>
 </div>
 
 <script>
@@ -486,12 +110,12 @@ const FOLDER = "files/";
 
 // Farbe + Label je Dateityp (Schwerpunkt: Windows-Programme)
 const TYPES = [
-    { ext: ["exe"],                            label: "EXE", color: "#2563eb" },
-    { ext: ["apk"],                            label: "APK", color: "#16a34a" },
-    { ext: ["msi", "appx", "msix"],            label: "MSI", color: "#6366f1" },
-    { ext: ["zip", "7z", "rar", "tar", "gz"],  label: "ZIP", color: "#f59e0b" },
-    { ext: ["bat", "cmd", "ps1"],              label: "CMD", color: "#0891b2" },
-    { ext: ["txt", "md", "log", "csv"],        label: "TXT", color: "#16a34a" }
+    { ext: ["exe"],                            label: "EXE", color: "#3f5f86" },
+    { ext: ["apk"],                            label: "APK", color: "#4d7a52" },
+    { ext: ["msi", "appx", "msix"],            label: "MSI", color: "#5d5285" },
+    { ext: ["zip", "7z", "rar", "tar", "gz"],  label: "ZIP", color: "#a4471a" },
+    { ext: ["bat", "cmd", "ps1"],              label: "CMD", color: "#3d6f73" },
+    { ext: ["txt", "md", "log", "csv"],        label: "TXT", color: "#6b6057" }
 ];
 
 function typeOf(name) {
@@ -499,7 +123,7 @@ function typeOf(name) {
     const hit = TYPES.find(t => t.ext.includes(ext));
     return {
         label: hit ? hit.label : (ext ? ext.slice(0, 4).toUpperCase() : "FILE"),
-        color: hit ? hit.color : "#64748b"
+        color: hit ? hit.color : "#6b6057"
     };
 }
 
@@ -581,6 +205,7 @@ function normalisieren(eintrag) {
             id: eintrag.id || eintrag.name,
             name: eintrag.name || eintrag.id,
             description: eintrag.description || "",
+            audience: eintrag.audience === "friends" ? "friends" : "public",
             versions: eintrag.versions
                 .filter(v => v && v.file)
                 .sort((a, b) => vergleicheVersion(a.version, b.version))
@@ -593,6 +218,7 @@ function normalisieren(eintrag) {
         id: eintrag.name,
         name: eintrag.name,
         description: eintrag.description || "",
+        audience: eintrag.audience === "friends" ? "friends" : "public",
         versions: [{
             version: eintrag.version || null,
             file: eintrag.name,
@@ -659,7 +285,7 @@ function versionsZeile(v, aktuell) {
     </a>`;
 }
 
-function karte(p) {
+function karte(p, i) {
     const neueste = p.versions[0];
     const t = typeOf(neueste.file);
     const gesamt = p.versions.reduce((s, v) => s + (v.downloads || 0), 0);
@@ -684,7 +310,7 @@ function karte(p) {
     </details>` : "";
 
     return `
-    <div class="card">
+    <section class="card prog deal" style="--i:${i + 1};--t:${i % 2 ? 1 : -1}">
         <div class="card-main">
             <div class="badge" style="background:${t.color}">${esc(t.label)}</div>
             <div class="meta">
@@ -695,13 +321,32 @@ function karte(p) {
                 ${p.description ? `<div class="desc">${esc(p.description)}</div>` : ""}
                 ${facts ? `<div class="facts">${facts}</div>` : ""}
             </div>
-            <a class="dl" href="${FOLDER}${encodeURIComponent(neueste.file)}" download>
+            <a class="btn primary dl" href="${FOLDER}${encodeURIComponent(neueste.file)}" download>
                 <svg viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>
                 Download
             </a>
         </div>
         ${verlauf}
-    </div>`;
+    </section>`;
+}
+
+// Freunde-Bereich: leichtes Passwort, nur damit nicht jeder die Programme sieht.
+// Gespeichert wird der SHA-256 von "timseinesoftware" - dieselbe Freischaltung
+// wie auf timhochgreve.com/index/pages.html (gleicher Schluessel im localStorage).
+const FRIENDS_HASH = "d7df3931d37fe130a4477ba6d0a3de8e0a73a2c8cede21615ed76ab1defcb2a3";
+const STORE_KEY = "th-friends";
+let freundeOffen = false;
+
+async function sha256(text) {
+    const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+    return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, "0")).join("");
+}
+
+function passt(p, q) {
+    return !q
+        || p.name.toLowerCase().includes(q)
+        || (p.description || "").toLowerCase().includes(q)
+        || p.versions.some(v => String(v.version || "").toLowerCase().includes(q));
 }
 
 function render(programme, filter) {
@@ -709,44 +354,47 @@ function render(programme, filter) {
     const stats = document.getElementById("stats");
     const q = (filter || "").trim().toLowerCase();
 
-    const passt = p => !q
-        || p.name.toLowerCase().includes(q)
-        || (p.description || "").toLowerCase().includes(q)
-        || p.versions.some(v => String(v.version || "").toLowerCase().includes(q));
-    const shown = programme.filter(passt);
+    const oeffentlich = programme.filter(p => p.audience !== "friends");
+    const freunde = programme.filter(p => p.audience === "friends");
+    const sichtbar = freundeOffen ? programme : oeffentlich;
+    const shown = oeffentlich.filter(p => passt(p, q));
 
-    const versionen = programme.reduce((s, p) => s + p.versions.length, 0);
-    const downloads = programme.reduce(
+    const versionen = sichtbar.reduce((s, p) => s + p.versions.length, 0);
+    const downloads = sichtbar.reduce(
         (s, p) => s + p.versions.reduce((t, v) => t + (v.downloads || 0), 0), 0);
 
-    if (programme.length) {
+    if (sichtbar.length) {
         const teile = [];
+        const treffer = sichtbar.filter(p => passt(p, q)).length;
         teile.push(q
-            ? `${shown.length} von ${programme.length} Programmen`
-            : `${programme.length} Programm${programme.length === 1 ? "" : "e"}`);
-        if (!q && versionen > programme.length) {
-            teile.push(`${versionen} Versionen`);
-        }
-        if (!q && downloads > 0) {
-            teile.push(`${fmtZahl(downloads)} Downloads`);
-        }
+            ? `${treffer} von ${sichtbar.length} Programmen`
+            : `${sichtbar.length} Programm${sichtbar.length === 1 ? "" : "e"}`);
+        if (!q && versionen > sichtbar.length) teile.push(`${versionen} Versionen`);
+        if (!q && downloads > 0) teile.push(`${fmtZahl(downloads)} Downloads`);
         stats.textContent = teile.join(" · ");
     } else {
         stats.textContent = "";
     }
 
-    if (!shown.length) {
-        list.innerHTML = `<div class="note">${q
+    list.innerHTML = shown.length
+        ? shown.map(karte).join("")
+        : `<section class="card"><p class="leer">${q
             ? "Dazu passt gerade nichts &ndash; probier einen anderen Suchbegriff."
-            : "Hier ist im Moment noch nichts abgelegt. Schau gerne bald wieder vorbei!"}</div>`;
-        return;
-    }
+            : "Hier ist im Moment noch nichts abgelegt. Schau gerne bald wieder vorbei!"}</p></section>`;
 
-    list.innerHTML = shown.map(karte).join("");
+    // Freunde-Karte
+    const box = document.getElementById("friends");
+    box.hidden = !freunde.length;
+    const flist = document.getElementById("friends-list");
+    if (freundeOffen) {
+        const fshown = freunde.filter(p => passt(p, q));
+        flist.innerHTML = fshown.length
+            ? fshown.map((p, i) => karte(p, i).replace(/ deal" style="[^"]*"/, '"')).join("")
+            : `<p class="leer">Dazu passt hier nichts.</p>`;
+    }
 }
 
 (async function init() {
-    document.getElementById("year").textContent = new Date().getFullYear();
 
     let programme = [];
     try {
@@ -756,9 +404,9 @@ function render(programme, filter) {
             programme = await vomVerzeichnis();
         } catch (e2) {
             document.getElementById("list").innerHTML =
-                `<div class="note">Die Downloadliste l&auml;sst sich gerade nicht laden.<br>
+                `<section class="card"><p class="leer">Die Downloadliste l&auml;sst sich gerade nicht laden.<br>
                  Bitte die Seite &uuml;ber einen Webserver &ouml;ffnen (nicht per Doppelklick als <code>file://</code>)
-                 oder <code>files/files.json</code> anlegen.</div>`;
+                 oder <code>files/files.json</code> anlegen.</p></section>`;
             return;
         }
     }
@@ -769,9 +417,39 @@ function render(programme, filter) {
     }));
 
     programme.sort((a, b) => a.name.localeCompare(b.name, "de", { numeric: true }));
-    render(programme);
 
-    document.getElementById("q").addEventListener("input", e => render(programme, e.target.value));
+    const suche = document.getElementById("q");
+    const form = document.getElementById("unlock");
+    const msg = document.getElementById("unlock-msg");
+    const relock = document.getElementById("relock");
+    function oeffnen() {
+        freundeOffen = true;
+        form.hidden = true;
+        relock.hidden = false;
+        document.getElementById("friends-list").hidden = false;
+        render(programme, suche.value);
+    }
+    try { if (localStorage.getItem(STORE_KEY) === FRIENDS_HASH) freundeOffen = true; } catch (e) { /* privat */ }
+    render(programme);
+    if (freundeOffen) oeffnen();
+
+    suche.addEventListener("input", e => render(programme, e.target.value));
+    form.addEventListener("submit", async ev => {
+        ev.preventDefault();
+        try {
+            const h = await sha256(document.getElementById("friends-pw").value.trim());
+            if (h !== FRIENDS_HASH) { msg.textContent = "Das ist es leider nicht."; return; }
+            try { localStorage.setItem(STORE_KEY, h); } catch (e) { /* nur fuer jetzt */ }
+            msg.textContent = "";
+            oeffnen();
+        } catch (e) {
+            msg.textContent = "Dein Browser kann das Passwort hier nicht pruefen (braucht https).";
+        }
+    });
+    relock.addEventListener("click", () => {
+        try { localStorage.removeItem(STORE_KEY); } catch (e) { /* egal */ }
+        location.reload();
+    });
 })();
 </script>
 </body>

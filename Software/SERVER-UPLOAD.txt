@@ -2,13 +2,13 @@
  Software-Downloadseite: Dateien auf den Server kopieren
 =========================================================
 
-Ziel im Netz:  https://tkroeger.com/websites/Software/
+Ziel im Netz:  https://timhochgreve.com/websites/Software/
 (gleiches Schema wie die anderen Projekte, z.B.
- https://tkroeger.com/websites/ExtractionCalculator/ )
+ https://timhochgreve.com/websites/ExtractionCalculator/ )
 
 Platzhalter vorher ersetzen:
   BENUTZER   = SSH-Benutzername   (z.B. tim)
-  SERVER     = tkroeger.com       (oder die IP des Servers)
+  SERVER     = timhochgreve.com   (oder die IP des Servers)
   ZIELPFAD   = Ordner auf dem Server, in dem "websites" liegt,
                plus /websites/Software
                (z.B. /var/www/html/websites/Software)
@@ -34,6 +34,12 @@ denn er zaehlt Dateinamen.
 
 Die alte Datei wird NICHT geloescht. Sie bleibt liegen und
 erscheint auf der Seite unter "Alle Versionen anzeigen".
+
+
+Nur fuer Freunde? Dann den Programmschluessel (Dateiname ohne
+Versionsnummer) in make-manifest.ps1 in die Liste $nurFreunde
+eintragen. Die Seite zeigt das Programm dann erst nach dem
+Freunde-Passwort ("audience": "friends" in files.json).
 
 
 ---------------------------------------------------------
@@ -210,12 +216,13 @@ das Protokoll reicht nur zwei Wochen zurueck.
 ---------------------------------------------------------
 6) Kontrolle
 ---------------------------------------------------------
-Im Browser aufrufen:  https://tkroeger.com/websites/Software/
+Im Browser aufrufen:  https://timhochgreve.com/websites/Software/
 Neue Datei nicht sichtbar?  ->  Strg+F5 (Cache leeren)
                             ->  liegt files.json wirklich im Ordner files/ ?
 
 Danach am besten noch auf der Profilseite verlinken:
-    https://tkroeger.com/index/  ->  Abschnitt "Projects"
+    https://timhochgreve.com/index/pages.html  (Eintrag in
+    G:\Repos\Profiel\site\assets\js\pages-public.js bzw. pages-friends.js)
 
 Hinweis: index.html per Doppelklick lokal zu oeffnen zeigt oft
 keine Liste (Browser blockiert file://). Zum lokalen Testen:

@@ -16,8 +16,13 @@
 # und PyInstaller schreiben sie dort hinein, und was dort steht, ist die
 # Wahrheit. Der Dateiname ist die Rueckfallebene fuer alles ohne Kopf (ZIP).
 #
-# Von Hand gepflegt und deshalb erhalten bleiben: "name" und "description"
-# des Programms sowie "changes" und "aliases" je Version.
+# Von Hand gepflegt und deshalb erhalten bleiben: "name", "description" und
+# "audience" des Programms sowie "changes" und "aliases" je Version.
+#
+# "audience": "friends" versteckt ein Programm hinter dem Freunde-Passwort der
+# Seite. Das ist nur ein Sichtschutz - wer den direkten Link hat, kann laden.
+# Neue Programme bekommen den Wert aus der Liste $nurFreunde unten; danach
+# zaehlt, was in files.json steht.
 
 $ErrorActionPreference = 'Stop'
 $root     = Split-Path -Parent $MyInvocation.MyCommand.Path
@@ -79,6 +84,9 @@ if (Test-Path $manifest) {
 
 $skip = @('files.json', 'downloads.json', '.gitkeep', 'index.html')
 
+# Programmschluessel (Dateiname ohne Version), die nur Freunde sehen.
+$nurFreunde = @('LolGroupBotAgent-Setup', 'Entanglement-Android', 'Entanglement-Windows')
+
 $programme = [ordered]@{}
 
 Get-ChildItem -Path $filesDir -File -Force |
@@ -107,10 +115,12 @@ Get-ChildItem -Path $filesDir -File -Force |
 
         $key = $teile.schluessel
         if (-not $programme.Contains($key)) {
-            $kopf = [ordered]@{ id = $key; name = $key; description = $null; versions = @() }
+            $kopf = [ordered]@{ id = $key; name = $key; description = $null; audience = 'public'; versions = @() }
+            if ($nurFreunde -contains $key) { $kopf.audience = 'friends' }
             if ($altProgramm.ContainsKey($key)) {
                 if ($altProgramm[$key].name)        { $kopf.name = $altProgramm[$key].name }
                 if ($altProgramm[$key].description) { $kopf.description = $altProgramm[$key].description }
+                if ($altProgramm[$key].audience)    { $kopf.audience = $altProgramm[$key].audience }
             }
             $programme[$key] = $kopf
         }
