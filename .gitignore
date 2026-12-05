@@ -7,3 +7,7 @@ Software/files/*
 
 # Generierte Dateiliste (wird lokal per make-manifest.ps1 erzeugt)
 Software/files/files.json
+
+# Daten des Immo-Scrapers (Datenbank/CSV) gehoeren nicht ins Repo
+ImmoWebScraper/data/
+ImmoWebScraper/.venv/

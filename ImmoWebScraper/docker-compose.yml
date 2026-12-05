@@ -3,7 +3,7 @@ services:
     build: .
     container_name: immo-scraper
     ports:
-      - "8080:8080"
+      - "127.0.0.1:8080:8080"   # nur lokal; Zugriff per SSH-Tunnel (ssh -L 8080:localhost:8080 server)
     volumes:
       - ./data:/app/data
     restart: unless-stopped
