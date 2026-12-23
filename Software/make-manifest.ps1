@@ -85,7 +85,7 @@ if (Test-Path $manifest) {
 $skip = @('files.json', 'downloads.json', '.gitkeep', 'index.html')
 
 # Programmschluessel (Dateiname ohne Version), die nur Freunde sehen.
-$nurFreunde = @('LolGroupBotAgent-Setup')
+$nurFreunde = @('LolGroupBotAgent-Setup', 'TheSunAtOurBacks-Demo')
 
 $programme = [ordered]@{}
 

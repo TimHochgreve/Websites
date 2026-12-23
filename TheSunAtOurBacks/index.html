@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Sun at Our Backs – Demo</title>
+<meta name="description" content="Demo von The Sun at Our Backs: Echtzeitkampf in einer zerstörbaren 3D-Voxelwelt. Download für Windows.">
+<!-- Vorerst nur für Freunde: nicht in Suchmaschinen, nicht in der Sitemap, verlinkt nur unter „More“ -->
+<meta name="robots" content="noindex, nofollow">
+<!-- Vorschau, wenn der Link in einem Chat geteilt wird -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="The Sun at Our Backs – Demo">
+<meta property="og:description" content="Echtzeitkampf in einer zerstörbaren 3D-Voxelwelt. Demo für Windows.">
+<meta property="og:image" content="https://timhochgreve.com/websites/TheSunAtOurBacks/bilder/og.jpg">
+<meta property="og:url" content="https://timhochgreve.com/websites/TheSunAtOurBacks/">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/index/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/index/assets/css/profile.css">
+<style>
+    .hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:24px;align-items:center}
+    .hero img{width:100%;height:auto;display:block;border-radius:4px;border:1px solid var(--edge)}
+    .hero .chip{font-size:12px}
+    .dl{display:inline-flex;align-items:center;gap:8px;font-size:16px;padding:11px 20px}
+    .dl svg{width:18px;height:18px;fill:currentColor}
+    .dl-info{font-size:13px;color:var(--muted);margin-top:8px}
+    .galerie{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:4px}
+    .galerie figure{margin:0}
+    .galerie a{display:block}
+    .galerie img{width:100%;height:auto;display:block;border-radius:4px;border:1px solid var(--edge)}
+    .galerie figcaption{font-size:12.5px;color:var(--muted);margin-top:5px}
+    .tasten{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px;align-items:baseline;font-size:14px;color:var(--text)}
+    kbd{font:600 12.5px/1 "Inter",system-ui,sans-serif;background:var(--soft);border:1px solid var(--edge);border-bottom-width:2px;border-radius:5px;padding:3px 7px;white-space:nowrap;color:var(--ink)}
+    .schritte{margin:0;padding-left:20px;color:var(--text);font-size:14px}
+    .schritte li+li{margin-top:6px}
+    .card p{color:var(--text);font-size:14px}
+    .card p+p{margin-top:10px}
+    @media(max-width:760px){
+        .hero{grid-template-columns:1fr}
+        .galerie{grid-template-columns:1fr 1fr}
+    }
+    @media(max-width:520px){ .galerie{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+
+<div class="page">
+    <header class="card head-sub deal" style="--i:0;--t:0">
+        <div class="topbar">
+            <a class="brand" href="/"><img src="/index/favicon.svg" alt="" width="22" height="22">Tim Hochgreve</a>
+            <nav lang="en"><a href="/">Profile</a><a href="/index/cv.html">CV</a><a href="/index/pages.html">All pages</a></nav>
+        </div>
+        <div class="hero">
+            <div>
+                <span class="chip">Demo · Spiel in Arbeit</span>
+                <h1 style="margin-top:10px">The Sun at Our Backs</h1>
+                <p class="lead">Ein Spiel über eine kleine Gruppe und ihr Lager. Gekämpft wird in Echtzeit in einer
+                3D-Voxelwelt, in der jeder Treffer etwas zerstört: Rüstung, Schilde und Körper brechen Stück für Stück.</p>
+                <p style="margin-top:16px">
+                    <a class="btn primary dl" href="/websites/Software/files/TheSunAtOurBacks-Demo-0.1.0.zip" download>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>
+                        Demo herunterladen
+                    </a>
+                </p>
+                <p class="dl-info">Version 0.1.0 · Windows 10/11 (64 Bit) · ZIP,&nbsp;73&nbsp;MB</p>
+            </div>
+            <a href="bilder/01_sandbox.webp" target="_blank" rel="noopener">
+                <img src="bilder/01_sandbox-klein.webp" width="720" height="405" alt="Runa mit ihrem Reiterbogen vor den Übungspuppen in der Kampf-Sandbox">
+            </a>
+        </div>
+    </header>
+
+    <div class="main" style="margin-top:var(--gap)">
+        <div class="col">
+            <section class="card deal" style="--i:1;--t:-1">
+                <h2>Was die Demo zeigt</h2>
+                <p>Die Kampf-Sandbox. Du spielst <strong>Runa</strong>, eine Bogenschützin mit Reiterbogen, und schießt
+                auf Übungspuppen aus zerstörbaren Voxeln: Stroh, Stoff-, Leder- und Stahlrüstung, dazu Puppen mit Holzschild.</p>
+                <p>Das Schild bricht in Stücken, lose Teile fallen herunter. In jeder Puppe steckt ein rot leuchtender Kern,
+                nur ein Treffer darauf wirft sie um. Wo ein Loch bis zum Kern reicht, tritt rotes Licht aus.</p>
+            </section>
+
+            <section class="card deal" style="--i:2;--t:1">
+                <h2>Bilder</h2>
+                <div class="galerie">
+                    <figure><a href="bilder/02_shield_breaks.webp" target="_blank" rel="noopener"><img src="bilder/02_shield_breaks-klein.webp" width="720" height="405" loading="lazy" alt="Holzschild nach Beschuss, aus dem Loch tritt rotes Kernlicht"></a><figcaption>Das Schild bricht</figcaption></figure>
+                    <figure><a href="bilder/03_core_light.webp" target="_blank" rel="noopener"><img src="bilder/03_core_light-klein.webp" width="720" height="405" loading="lazy" alt="Rotes Kernlicht tritt seitlich aus einer getroffenen Puppe"></a><figcaption>Kernlicht aus einem Loch</figcaption></figure>
+                    <figure><a href="bilder/04_steel_and_shield.webp" target="_blank" rel="noopener"><img src="bilder/04_steel_and_shield-klein.webp" width="720" height="405" loading="lazy" alt="Übungspuppe in Stahlrüstung mit Helm und Holzschild"></a><figcaption>Stahlrüstung mit Schild</figcaption></figure>
+                </div>
+            </section>
+        </div>
+
+        <aside class="col">
+            <section class="card deal" style="--i:2;--t:-1">
+                <h2>Steuerung</h2>
+                <div class="tasten">
+                    <span><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd></span><span>gehen, mit <kbd>Shift</kbd> sprinten</span>
+                    <span><kbd>Leertaste</kbd></span><span>springen – ein Schuss im Sprung ist ein Krit</span>
+                    <span><kbd>Linksklick</kbd></span><span>Ziel markieren, der Bogen schießt von selbst</span>
+                    <span><kbd>Rechte Maus</kbd></span><span>Ansicht drehen</span>
+                    <span><kbd>Mausrad</kbd></span><span>näher oder weiter weg</span>
+                    <span><kbd>F5</kbd></span><span>Vector View: Zielkegel, Skelette, Kerne, Trefferkreise</span>
+                </div>
+            </section>
+
+            <section class="card deal" style="--i:3;--t:1">
+                <h2>So startest du sie</h2>
+                <ol class="schritte">
+                    <li>ZIP herunterladen und <strong>komplett entpacken</strong>.</li>
+                    <li>Im Ordner <em>TheSunAtOurBacks-Demo</em> die Datei <strong>TheSunAtOurBacks.exe</strong> starten.
+                        Die Ordner daneben müssen dort liegen bleiben.</li>
+                    <li>Meldet sich Windows SmartScreen: <em>Weitere Informationen → Trotzdem ausführen</em>.
+                        Die Datei hat nur keine gekaufte Signatur.</li>
+                </ol>
+                <p style="margin-top:12px">Nötig ist nur Windows 10 oder 11 (64 Bit) und eine Grafikkarte mit OpenGL 3.3,
+                also praktisch jede. Installieren musst du nichts.</p>
+            </section>
+        </aside>
+    </div>
+
+    <footer class="footer">
+        <span>&copy; 2026 Tim Hochgreve</span>
+        <nav>
+            <a href="/">Profil</a>
+            <a href="mailto:mail@timhochgreve.com">Feedback</a>
+            <a href="/index/impressum.html">Impressum</a>
+            <a href="/index/datenschutzerklaerung.html">Datenschutzerkl&auml;rung</a>
+        </nav>
+    </footer>
+</div>
+
+</body>
+</html>
